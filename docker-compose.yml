@@ -1,0 +1,14 @@
+services:
+  adguardlinkadder:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: adguardlinkadder
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      NODE_ENV: production
+      PORT: 8787
+      JD_HOST: 127.0.0.1
+      JD_PORT: 3128

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Link Adder para JDownloader</title>
+    <meta
+      name="description"
+      content="SPA mobile-first para enviar links a JDownloader desde tu celular."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="card">
+        <p class="badge">Mobile-first</p>
+        <h1>Link Adder para JDownloader</h1>
+        <p class="subtitle">
+          Pega uno o varios links (uno por línea) y envíalos al JDownloader de tu PC.
+        </p>
+      </header>
+
+      <form id="add-links-form" class="card form">
+        <label for="links">Links</label>
+        <textarea
+          id="links"
+          name="links"
+          rows="7"
+          placeholder="https://servidor.com/archivo1.zip&#10;https://servidor.com/archivo2.zip&#10;magnet:?xt=urn:btih:..."
+          required
+        ></textarea>
+
+        <div class="grid">
+          <div>
+            <label for="packageName">Paquete (opcional)</label>
+            <input id="packageName" name="packageName" type="text" placeholder="Series / Curso / Película" />
+          </div>
+          <div>
+            <label for="destinationFolder">Carpeta destino (opcional)</label>
+            <input
+              id="destinationFolder"
+              name="destinationFolder"
+              type="text"
+              placeholder="D:\Descargas\Pendientes"
+            />
+          </div>
+        </div>
+
+        <label class="switch">
+          <input id="autoStart" name="autoStart" type="checkbox" checked />
+          <span>Iniciar descarga automáticamente</span>
+        </label>
+
+        <button id="submit-button" type="submit">Enviar a JDownloader</button>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+      </form>
+
+      <footer class="card footer">
+        <p>
+          Tip: abre esta URL en tu celular usando la IP local de tu PC, por ejemplo
+          <code>http://192.168.1.50:8787</code>.
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
